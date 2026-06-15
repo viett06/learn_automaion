@@ -1,0 +1,9 @@
+Khi bạn muốn cào hoặc click một phần tử mới (Ví dụ: nút "Gửi mã", nút "Chấp nhận điều khoản"):
+
+Bước 1: Ấn F12, dùng chuột soi vào phần tử đó để xem code HTML.
+
+Bước 2: Ưu tiên nhìn xem nó có các thuộc tính mang tính định danh cấu trúc không: id, name, type, role, data-testid, placeholder. Nếu có, hãy dùng //thẻ[@thuộc_tính='giá_trị'].
+
+Bước 3: Nếu nó không có thuộc tính gì đặc biệt, hãy nhìn vào phần chữ hiển thị của nó (Text). Áp dụng cú pháp tìm theo chữ: //thẻ[normalize-space()='Chữ hiển thị'] 
+hoặc dùng combo contains + translate giống như file mẫu nếu chữ đó có nguy cơ thay đổi chữ hoa/chữ thường.
+

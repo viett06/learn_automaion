@@ -1,0 +1,26 @@
+flow logic thao tác trình duyệt
+
+Bước 1: Luồng nghiệp vụ-business
+
+1. Vào https://meta.ai/ $\rightarrow$ Bấm nút "Sign up".
+2. Nhập Email $\rightarrow$ Hệ thống phân nhánh: Nếu tài khoản cũ thì Login (qua OTP Mail hoặc Password),
+Nếu tài khoản mới thì nhảy vào luồng Signup (điền Ngày sinh, cấu hình Mật khẩu chung NEW_SIGNUP_PASSWORD).
+3. Vượt rào: Quét Checkpoint (Bắt giải CAPTCHA hoặc Upload ảnh Selfie hệ thống).
+
+Bước 2: Kỹ thuật cô lập danh tính(Chrome profile isolation)
+
+Tại sao cần học? Nếu chạy Puppeteer mặc định, mọi tài khoản sẽ dùng chung một bộ nhớ đệm (Cache/Cookie). Meta sẽ phát hiện ra chúng là một người.
+Cách học: Hãy tập trung xem cách họ dùng thư mục tạm os.tmpdir() để tạo ra các folder profile ngẫu nhiên (account-XXXXXX), truyền nó vào tham số userDataDir của Puppeteer,
+và cơ chế bắt các sự kiện hệ thống SIGINT, SIGTERM, exit để xóa sạch thư mục tạm này khi tắt tool, tránh làm đầy ổ cứng.
+
+BƯỚC 3: Học kỹ thuật xử lý Bất đồng bộ nâng cao với DOM (Custom Interaction)
+
+không dùng hàm page.click() thông thường của Puppeteer cho các tác vụ quan trọng, mà tự viết các hàm bọc (Wrapper Functions) như clickByXPath, typeText, clickDropdownTrigger.
+dùng page.evaluate() để truyền đoạn code JavaScript thuần vào trong trình duyệt, bắt phần tử tự scrollIntoView(), tự tạo ra các PointerEvent('pointerdown'), MouseEvent('mousedown')
+giả lập y hệt cấu trúc phần cứng của chuột máy tính. Đây chính là cách tối cao để "qua mặt" hệ thống quét bot ngầm.
+
+BƯỚC 4: Thực hành "Bẻ khóa" và Tự viết lại một Module Fallback
+
+một logic rất hay: Khi gọi API lấy mã 2FA từ Outlook bị lỗi (HTTP 400), bot sẽ tự động kích hoạt Luồng Dự phòng (Fallback) là fetchMetaCodeFromOutlookUi 
+(Tự mở một tab Outlook mới, tự đăng nhập bằng giao diện, tự click vào hộp thư đến để đọc mã OTP)
+
